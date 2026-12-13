@@ -14,7 +14,7 @@ Directory edition.
 
 First release for rollout.
 
-- New official logo: saffron open book emblem on deep teal with the शब्दव्यूह wordmark (`logo.png`, 512 × 512).
+- New official logo: saffron open book emblem on deep teal with the शब्दव्यूह wordmark (512 × 512).
 - All nine skills marked 1.0.0: book-translation, legal-govt-translation, technical-doc-translation,
   report-translation, marathi-editing, translation-qa, marathi-glossary, strategic-affairs-writing,
   book-promotion.
