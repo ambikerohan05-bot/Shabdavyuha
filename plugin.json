@@ -1,0 +1,22 @@
+{
+  "name": "shabdavyuh",
+  "version": "1.0.0",
+  "description": "Shabdavyuh (शब्दव्यूह): Rohan Ambike's desk for English-to-Marathi translation of books, legal and government documents, technical manuals and long reports (layout preserved), plus Marathi editing, QA, a growing glossary, strategic-affairs writing and book promotion.",
+  "icon": "./logo.png",
+  "author": {
+    "name": "Rohan Ambike"
+  },
+  "keywords": [
+    "marathi",
+    "translation",
+    "editing",
+    "glossary",
+    "geopolitics",
+    "counterterrorism",
+    "book-promotion",
+    "legal-translation",
+    "technical-translation",
+    "localization",
+    "docx"
+  ]
+}
