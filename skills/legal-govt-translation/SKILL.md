@@ -51,23 +51,15 @@ before translating. A `marathi-glossary.md` in the working folder overrides it.
 
 ### Word file (.docx) source: translate in place
 
-Use the shared layout tool so tables, merged cells, bold labels, headers, footers and
-footnotes stay untouched:
-
-```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py extract SOURCE.docx segments.json
-# translate each segment's "text" into Marathi, write {"id": "marathi", ...} to tr.json
-python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py apply SOURCE.docx OUTPUT_MR.docx tr.json
-```
+Follow `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so tables, merged cells, bold labels, headers,
+footers and footnotes stay untouched:
 
 - Copy the user's file to the working directory first; never write over the original.
-- Keep every marker in each segment: ⟦fN⟧…⟦/fN⟧ (different formatting such as a bold label),
-  ⟦cN⟧…⟦/cN⟧ (a link or form field) and ⟦xN⟧ (a fixed object such as a page-number field or
-  footnote mark). Markers may move to follow Marathi word order; each must appear exactly once.
-- Segments that are only identifiers or numbers that stay unchanged can be left out of
-  tr.json.
-- If apply exits with code 2, fix the listed segments (usually a dropped marker) and rerun.
-- Devanagari text is set to Nirmala UI automatically.
+- Keep every differently formatted stretch (a bold label, a link, a form field) and every
+  fixed object (a page number field, a footnote mark) exactly once. They may move to follow
+  Marathi word order.
+- Text that is only an identifier or a number that stays unchanged can be left alone.
+- Set Devanagari text in Nirmala UI.
 
 ### PDF or scanned source
 
@@ -85,11 +77,10 @@ also offer a tab-separated version of any tabular part so it converts cleanly wi
 
 ## Check and deliver
 
-1. Run the QA check against the source:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py SOURCE OUTPUT_MR.docx --glossary <glossary> --no-hyphen`
-   (hyphens it reports inside copied identifiers are expected and stay)
-   then read every flagged item. Numbers, dates, section numbers and names must match exactly.
-2. Render the result to PDF (`soffice --headless --convert-to pdf`) and look at the pages
+1. Check the result against the source with the checklist at
+   `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+   (hyphens inside copied identifiers are expected and stay), then read every flagged item. Numbers, dates, section numbers and names must match exactly.
+2. Turn the result into a PDF and look at the pages
    beside the source pages to confirm the layout matches.
 3. Deliver the Marathi .docx (and a PDF if asked), followed by a short list of: any [अस्पष्ट]
    spots, the slips fixed quietly, any flagged wording, any term choices not already in the

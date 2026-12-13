@@ -50,11 +50,8 @@ those unless a project brief or the user says otherwise.
   sentence that already works just to put a personal stamp on it.
 - Keep names, figures, dates, quotes and attributions exactly as they are, unless the source
   shows they are wrong (Against source level); then flag the change.
-- For Word files, work on a copy with the shared layout tool so bold, italics, styles, tables
-  and footnotes survive: `extract` the Marathi file, edit only the segments that change
-  (keeping every ⟦fN⟧, ⟦cN⟧, ⟦xN⟧ marker), and `apply` just those segments:
-  `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py extract IN.docx segs.json` then
-  `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py apply IN.docx OUT.docx edits.json`.
+- For Word files, work on a copy following `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so bold, italics,
+  styles, tables and footnotes survive, and change only the text that needs editing.
 
 ## 4. Deliver
 
@@ -73,5 +70,5 @@ every edit; build it with the docx skill when asked.
 
 Before handing over, confirm: paragraph count unchanged (if required), no banned characters,
 glossary terms consistent, no English words left unintentionally, numerals consistent with the
-brief. For long texts with an English source, run
-`python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py <source> <edited> --no-hyphen`.
+brief. For long texts with an English source, also go through the checklist at
+`${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`.

@@ -23,8 +23,8 @@ security terms; the project `marathi-glossary.md` overrides both.
 
 Before translating:
 
-1. Extract segments: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py extract SOURCE.docx segments.json --batch 80`
-   (for PDFs, get the Word original if one exists; otherwise extract with the pdf-reading skill
+1. Read the Word file's text in batches of about 80 paragraphs or cells, following
+   `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md` (for PDFs, get the Word original if one exists; otherwise extract with the pdf-reading skill
    and rebuild the structure in a .docx with the docx skill).
 2. Build a short document map: sections and their numbering, tables, figures, annexures,
    footnote count, list of abbreviations, recurring names and terms.
@@ -34,8 +34,8 @@ Before translating:
 
 ## 2. Translate batch by batch
 
-- Translate each batch file into `{"id": "marathi"}` JSON, keeping every ⟦fN⟧, ⟦cN⟧ and
-  ⟦xN⟧ marker exactly once (cross-reference fields, footnote marks and page fields are ⟦xN⟧).
+- Translate each batch, keeping every differently formatted stretch, cross reference field,
+  footnote mark and page field exactly once.
 - Section numbers in Devanagari (१.२.३) unless the brief says otherwise. Keep the heading
   hierarchy and every numbered paragraph identical to the source; unnumbered prose may be split
   or merged where it reads better.
@@ -51,12 +51,11 @@ Before translating:
 
 ## 3. Assemble, check, deliver
 
-1. Apply all batches at once:
-   `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py apply SOURCE.docx OUTPUT_MR.docx tr_*.json`
-   Fix and rerun any segment it rejects.
-2. Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py SOURCE.docx
-   OUTPUT_MR.docx --glossary marathi-glossary.md --no-hyphen` and read every flagged paragraph; then read a
-   sample of unflagged paragraphs from each section for meaning.
+1. Write all batches into a copy of the source at once, and check that no piece of text,
+   formatted stretch or mark went missing.
+2. Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+   with the project glossary and read every flagged paragraph; then read a sample of unflagged
+   paragraphs from each section for meaning.
 3. Render to PDF and compare the first page, one table page and the last page with the source.
 4. Tell the user that the contents page and cross-reference numbers are Word fields: open the
    file in Word, select all (Ctrl+A) and press F9 to update them, so the contents page shows

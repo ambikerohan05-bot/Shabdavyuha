@@ -4,7 +4,8 @@
 
 *A formation of words.* Rohan Ambike's translation, editing and writing desk.
 
-**Version 1.0.0**, the first release for rollout (December 2026). See `CHANGELOG.md`.
+**Version 1.0.1**, the directory edition (December 2026). See `CHANGELOG.md`.
+
 ## Install
 
 **From Anthropic's directory (once listed):** find Shabdavyuh in the directory on Claude's Customize page (web, desktop or Cowork) and add it.
@@ -12,8 +13,9 @@
 **In Claude Code, from GitHub:**
 
 ```
-/plugin install shabdavyuh --marketplace ambikerohan05-bot/shabdavyuh
+/plugin install shabdavyuh --marketplace ambikerohan05-bot/Shabdavyuha
 ```
+
 ## Skills
 
 | Skill | Use it for |
@@ -30,11 +32,12 @@
 
 ## Layout-preserving Word translation
 
-`scripts/docx_layout.py` translates a .docx in place: `extract` pulls every text segment
-(body, tables, text boxes, headers, footers, footnotes, endnotes) with markers for formatting,
-links and fixed objects; `apply` writes the Marathi back into a new file. Tables, merged
-cells, numbering, styles, images and fields are never rebuilt, so the layout stays identical.
-Devanagari text gets Nirmala UI; code fonts are kept.
+`references/word-layout.md` sets out how every skill handles a Word file: work on a copy,
+change the text in place across the body, tables, text boxes, headers, footers, footnotes and
+endnotes, and never rebuild tables, numbering, styles, images or fields, so the layout stays
+identical. Devanagari text gets Nirmala UI; code fonts are kept. The translation-qa skill's
+checklist (`skills/translation-qa/references/qa-checklist.md`) covers numbers, names, leftover
+English, hyphens, glossary terms and marks before delivery.
 
 ## Rohan's default brief
 
@@ -51,7 +54,10 @@ official titles. A `translation-brief.md` in the working folder overrides it.
   UI-label policy, output format).
 - `marathi-glossary.md`: your own term list; overrides the starter glossaries.
 
-## Requirements
+## Licence
 
-Python 3 with python-docx (and LibreOffice for PDF previews), both available in Claude's
-workspace.
+Apache License 2.0. See `LICENSE`. Copyright 2026 Rohan Ambike.
+
+The name "Shabdavyuh", "शब्दव्यूह" and the logo identify this project. Section 6 of the licence
+does not grant permission to use them, except to describe where the work comes from, so forks
+and modified versions should use a different name and logo.

@@ -21,7 +21,7 @@ not mention.
 | 8 | Slips in the English source | Fix obvious slips quietly in the Marathi (typos such as "Dakha", stray fragments such as "Wh", accidental duplicated sentences, broken grammar) and list every fix at the end under "Fixed in the source". Doubtful facts, figures, names or claims are not slips: translate them as written and flag them as queries |
 | 9 | Offensive or loaded wording | Use the neutral form (for example पाकिस्तानी for "Paki") and flag it at the end |
 | 10 | Register | Readable, punchy Marathi of a quality newspaper column (for example Maharashtra Times) |
-| 11 | Output | A Word file with the source layout preserved (use `${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py`) |
+| 11 | Output | A Word file with the source layout preserved (method in `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`) |
 | 12 | Title | Write a catchy Marathi newspaper-style headline instead of a literal title translation, and give the literal rendering in the covering note so Rohan can choose |
 
 ## Hard exceptions (correctness, not style)
@@ -35,11 +35,12 @@ break the document:
 - **Technical protected text** stays character for character: code, commands, placeholders
   ({0}, %s), keyboard keys, parameter and API names, UI labels the user sees on an English
   screen, and values that must match a screen or a record.
-- **Layout markers** (⟦fN⟧, ⟦cN⟧, ⟦xN⟧) and the structure of tables, forms and numbered items:
+- **Formatting, fields and marks inside a paragraph** (a bold label, a link, a page number field,
+  a footnote mark) and the structure of tables, forms and numbered items:
   numbered steps, numbered paragraphs (cross-referenced as "para 3.2") and form fields are never
   split, merged or renumbered. Rule 4 applies only to running prose. In a Word file, a split
   becomes a line break inside the same paragraph, and a merge moves the text into the earlier
-  segment and leaves the later one empty only when that paragraph has no special formatting.
+  paragraph and leaves the later one empty only when that paragraph has no special formatting.
 - **Official documents** (FIRs, panchnamas, court orders, affidavits, forms, GRs, notifications):
   rule 8 covers only obvious typing slips, never names, numbers, dates, sections or amounts.
   Rule 6 applies only where the source itself is casual (for example, a witness's own words);
@@ -62,4 +63,4 @@ Every translation or edit ends with these sections (skip any that are empty):
 5. **Term decisions**: new terms (English | Marathi | note), offering to add them to the glossary.
 
 Before delivering, search the Marathi for "-", "‐", "‑", "–" and "—" and remove every one that is
-not inside a protected identifier, and run the QA script with `--no-hyphen`.
+not inside a protected identifier, and run the hyphen check in the translation-qa checklist.

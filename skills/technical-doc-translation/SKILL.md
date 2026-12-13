@@ -39,15 +39,9 @@ font. Keep UI labels exactly as they appear on screen (see brief).
 
 ## 3. Translate
 
-- **Word files**: use the shared layout tool so styles, numbered steps, tables, code
-  formatting, callout boxes and links survive:
-  ```bash
-  python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py extract SOURCE.docx segments.json --batch 80
-  # translate segments_001.json, _002 … into {"id": "marathi"} files
-  python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py apply SOURCE.docx OUTPUT_MR.docx tr_*.json
-  ```
-  Keep every ⟦fN⟧, ⟦cN⟧ and ⟦xN⟧ marker. Text in a code font arrives inside its own ⟦fN⟧ and
-  must stay character for character. Devanagari gets Nirmala UI; code fonts are kept.
+- **Word files**: follow `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so styles, numbered steps, tables,
+  code formatting, callout boxes and links survive. Text in a code font stays character for
+  character. Devanagari gets Nirmala UI; code fonts are kept.
 - **Markdown, HTML, XML help files**: translate only human-readable text; leave tags,
   attributes, front matter keys, links and code blocks untouched. Edit a copy of the file.
 - **PDF**: extract with the pdf-reading skill; deliver as a Word file mirroring the structure,
@@ -64,9 +58,9 @@ font. Keep UI labels exactly as they appear on screen (see brief).
 
 ## 4. Check and deliver
 
-1. Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py SOURCE OUTPUT
-   --glossary marathi-glossary.md --no-hyphen` (hyphens inside protected text are expected). The "Links, code, placeholders and markers" section must
-   come back clean; every number must match.
-2. Render Word output to PDF and look at a few pages beside the source.
+1. Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+   with the project glossary (hyphens inside protected text are expected). The links, code,
+   placeholders and marks check must come back clean; every number must match.
+2. Turn Word output into a PDF and look at a few pages beside the source.
 3. Deliver the translated file plus the default brief's checklist (headline for a published
    piece only; never rename a product or document title), the screenshot-label table if any.

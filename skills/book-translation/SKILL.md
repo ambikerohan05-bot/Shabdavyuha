@@ -60,19 +60,16 @@ Before writing any Marathi:
 - Keep direct quotations as quotations, translated faithfully, with the speaker and designation
   intact.
 - Keep headings, subheadings, lists, epigraphs and block quotes in the same structure.
-- For a Word source, translate in place with the shared layout tool so styles, headings,
-  tables and footnotes survive (Devanagari is set to Nirmala UI automatically):
-  `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py extract SOURCE.docx segments.json --batch 80`,
-  translate each batch into `{"id": "marathi"}` JSON keeping every ⟦fN⟧, ⟦cN⟧, ⟦xN⟧ marker,
-  then `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/docx_layout.py apply SOURCE.docx OUTPUT_MR.docx tr_*.json`.
-  Never overwrite the user's original file.
+- For a Word source, translate in place following `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so styles,
+  headings, tables and footnotes survive and Devanagari is set in Nirmala UI. Never overwrite
+  the user's original file.
 
 ## 4. Self-check before delivering
 
 Run the translation-qa skill's checks on the chunk (numbers and dates, names, leftover English
-words, hyphens). Run
-`python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py <source> <target> --no-hyphen`
-and fix every real issue it surfaces before handing over. Remove every hyphen and dash outside a
+words, hyphens) using the checklist at
+`${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`,
+and fix every real issue before handing over. Remove every hyphen and dash outside a
 protected identifier. Where paragraphs were split or merged, number mismatches between
 neighbouring paragraphs are expected; check that each figure still appears once.
 

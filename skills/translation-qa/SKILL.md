@@ -16,33 +16,26 @@ and allows paragraphs to be split or merged.
 
 ## 1. Gather inputs
 
-- The English source and the Marathi target (.docx, .txt, .md, or pasted text). Save pasted
-  text to files in the working directory so the script can read them; separate paragraphs with
-  blank lines.
+- The English source and the Marathi target (.docx, .txt, .md, or pasted text).
 - `translation-brief.md` and `marathi-glossary.md` from the working folder, if present.
 
 ## 2. Run the mechanical check
 
-```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/scripts/qa_check.py SOURCE TARGET \
-  [--glossary marathi-glossary.md] [--no-hyphen]
-```
+Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`:
+paragraph counts, numbers per paragraph (१२३ and 123 count as equal), length outliers that hint
+at omissions, Roman-script words left in the Marathi, hyphens and dashes, mixed numerals,
+unbalanced quotes, danda use, glossary misses, and links, code, placeholders and marks.
 
-Pass `--no-hyphen` by default (the default brief bans hyphens); drop it only when a project
+Check hyphens by default (the default brief bans them); skip that check only when a project
 brief allows hyphens. Hyphens inside protected identifiers are expected. When paragraphs were
 split or merged, a paragraph-count difference and number mismatches between neighbouring
-paragraphs are expected: check that each figure still appears somewhere nearby. Pass `--glossary` when a project glossary
-exists (any Markdown table with English | Marathi in the first two columns works). Install
-python-docx with `pip install --break-system-packages python-docx` if a .docx fails to open.
-
-The script reports paragraph counts, per-paragraph number mismatches (it treats १२३ and 123 as
-equal), length-ratio outliers that hint at omissions, Roman-script words left in the Marathi,
-hyphens and dashes, mixed numerals, unbalanced quotes, danda use, and glossary misses. Every
-item is a candidate; verify each one by reading the paragraph pair before reporting it.
+paragraphs are expected: check that each figure still appears somewhere nearby. Use the
+project glossary when one exists. Every item is a candidate; verify each one by reading the
+paragraph pair before reporting it.
 
 ## 3. Read for meaning
 
-The script cannot judge meaning. Read the pair paragraph by paragraph (for very long texts,
+The checklist cannot judge meaning. Read the pair paragraph by paragraph (for very long texts,
 read all flagged paragraphs plus a sample of at least one in five others) and check:
 
 - **Omissions**: a clause, qualifier, hedge ("reportedly", "allegedly"), list item or quote

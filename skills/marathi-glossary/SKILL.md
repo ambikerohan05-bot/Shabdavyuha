@@ -24,7 +24,7 @@ new entries in that form.
 
 ## Glossary file format
 
-Keep `marathi-glossary.md` as Markdown tables so both people and the QA script can read it:
+Keep `marathi-glossary.md` as Markdown tables so both people and the QA checklist can read it:
 
 ```markdown
 # Marathi glossary — <book or "general">
