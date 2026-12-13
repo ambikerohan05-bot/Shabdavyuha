@@ -1,0 +1,49 @@
+<p align="center"><img src="logo.png" alt="Shabdavyuh logo" width="200"></p>
+
+# Shabdavyuh (शब्दव्यूह)
+
+*A formation of words.* Rohan Ambike's translation, editing and writing desk.
+
+**Version 1.0.0**, the first release for rollout (December 2026). See `CHANGELOG.md`.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| book-translation | English → Marathi nonfiction, chapter by chapter, publishable quality |
+| legal-govt-translation | FIRs, panchnamas, court orders, affidavits, police and government forms; exact layout |
+| technical-doc-translation | Manuals, software help, SOPs, release notes; code, UI labels and placeholders protected |
+| report-translation | Long reports, GRs, circulars, tenders, policy papers; sections, tables, annexures, footnotes |
+| marathi-editing | Proofing or refining Marathi, with project rules like "no hyphens" |
+| translation-qa | Checking a Marathi translation against its English source before delivery |
+| marathi-glossary | Looking up, deciding and saving consistent term renderings |
+| strategic-affairs-writing | Op-eds, commentaries, policy briefs, research papers, book chapters (EN or MR) |
+| book-promotion | LinkedIn/X/WhatsApp posts, blurbs and bios for Rohan's books and translations |
+
+## Layout-preserving Word translation
+
+`scripts/docx_layout.py` translates a .docx in place: `extract` pulls every text segment
+(body, tables, text boxes, headers, footers, footnotes, endnotes) with markers for formatting,
+links and fixed objects; `apply` writes the Marathi back into a new file. Tables, merged
+cells, numbering, styles, images and fields are never rebuilt, so the layout stays identical.
+Devanagari text gets Nirmala UI; code fonts are kept.
+
+## Rohan's default brief
+
+`references/default-brief.md` holds the standing rules every skill follows: Devanagari numerals,
+no hyphens, Devanagari acronyms, paragraphs may be split or merged, familiar loanwords, lively
+idioms, पाक only where the English says Pak, quiet source fixes listed at the end, loaded words
+neutralised and flagged, newspaper-column register, Word output with layout preserved, and a
+catchy Marathi headline. Its hard exceptions protect identifiers, code, form structure and
+official titles. A `translation-brief.md` in the working folder overrides it.
+
+## Project files (optional, kept in your working folder)
+
+- `translation-brief.md`: per-book or per-client differences from the default brief (numerals, hyphens, paragraph rule,
+  UI-label policy, output format).
+- `marathi-glossary.md`: your own term list; overrides the starter glossaries.
+
+## Requirements
+
+Python 3 with python-docx (and LibreOffice for PDF previews), both available in Claude's
+workspace.
