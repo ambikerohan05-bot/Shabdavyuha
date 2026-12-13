@@ -8,17 +8,19 @@ metadata:
 
 # English–Marathi Term Glossary
 
+File paths below are relative to this skill's folder.
+
 Keep Rohan's term choices consistent across books and articles. Two layers exist:
 
 1. **Project glossary**: `marathi-glossary.md` in the working folder (or the folder for the
    current book). This is Rohan's own list and always wins.
-2. **Starter glossary**: `${CLAUDE_PLUGIN_ROOT}/skills/marathi-glossary/references/starter-glossary.md`,
+2. **Starter glossary**: `references/starter-glossary.md`,
    a seed list of defence, counterterrorism, geopolitics and West Asia names, plus
-   `${CLAUDE_PLUGIN_ROOT}/skills/legal-govt-translation/references/legal-glossary.md` (police,
+   `../legal-govt-translation/references/legal-glossary.md` (police,
    court, form labels) and the conventions files of the technical-doc-translation and
    report-translation skills. These are read-only inside the plugin; never try to edit them.
 
-Rohan's default brief (`${CLAUDE_PLUGIN_ROOT}/references/default-brief.md`) bans hyphens and writes acronyms in Devanagari: when a starter
+Rohan's default brief (`../../references/default-brief.md`) bans hyphens and writes acronyms in Devanagari: when a starter
 entry has a hyphenated or Roman form, use its no-hyphen, Devanagari alternative, and save
 new entries in that form.
 

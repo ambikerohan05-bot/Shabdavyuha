@@ -8,13 +8,15 @@ metadata:
 
 # Legal & Government Document Translation (EN → MR)
 
+File paths below are relative to this skill's folder.
+
 Translate official legal and government documents into Marathi so that the result is
 indistinguishable in structure and tone from an authentic Marathi government document. Fidelity
 and layout are the whole job: a reader must be able to put the Marathi beside the English and
 find every line, cell and signature block in the same place.
 
-Apply Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md`, including its hard exceptions for
-official documents, then read `${CLAUDE_PLUGIN_ROOT}/skills/legal-govt-translation/references/legal-glossary.md`
+Apply Rohan's default brief at `../../references/default-brief.md`, including its hard exceptions for
+official documents, then read `references/legal-glossary.md`
 before translating. A `marathi-glossary.md` in the working folder overrides it.
 
 ## Non-negotiable rules
@@ -51,7 +53,7 @@ before translating. A `marathi-glossary.md` in the working folder overrides it.
 
 ### Word file (.docx) source: translate in place
 
-Follow `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so tables, merged cells, bold labels, headers,
+Follow `../../references/word-layout.md`, so tables, merged cells, bold labels, headers,
 footers and footnotes stay untouched:
 
 - Copy the user's file to the working directory first; never write over the original.
@@ -78,7 +80,7 @@ also offer a tab-separated version of any tabular part so it converts cleanly wi
 ## Check and deliver
 
 1. Check the result against the source with the checklist at
-   `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+   `../translation-qa/references/qa-checklist.md`
    (hyphens inside copied identifiers are expected and stay), then read every flagged item. Numbers, dates, section numbers and names must match exactly.
 2. Turn the result into a PDF and look at the pages
    beside the source pages to confirm the layout matches.

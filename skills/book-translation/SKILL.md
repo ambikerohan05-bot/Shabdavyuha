@@ -8,14 +8,16 @@ metadata:
 
 # English → Marathi Book Translation
 
+File paths below are relative to this skill's folder.
+
 Produce publishable Marathi translations of English nonfiction for Rohan Ambike, a published
 Marathi translator (Modi 3.0, India vs China, Tipu Sultan, The Battle of Haji Pir, the
 Jaish-e-Mohammed book, Young Wired and Not Woke, पैसे वाचवण्याची कला). The target reader is an
 educated Marathi reader of serious nonfiction. The bar: the text reads as if it were written in
 Marathi, while staying faithful to every fact, claim and nuance of the source.
 
-Read `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` (Rohan's standing rules) and
-`${CLAUDE_PLUGIN_ROOT}/skills/book-translation/references/style-guide.md` before the first
+Read `../../references/default-brief.md` (Rohan's standing rules) and
+`references/style-guide.md` before the first
 translation in a session. It holds the house rules for numerals, names, acronyms, punctuation,
 quotes, footnotes and register.
 
@@ -38,7 +40,7 @@ Before writing any Marathi:
 1. Read the whole chunk (chapter or section) once for argument and tone.
 2. Extract every proper noun, organisation, acronym, military rank, place, date and number.
 3. Check each term against the project glossary (`marathi-glossary.md`) and the starter glossary
-   at `${CLAUDE_PLUGIN_ROOT}/skills/marathi-glossary/references/starter-glossary.md`. Project
+   at `../marathi-glossary/references/starter-glossary.md`. Project
    glossary wins over starter glossary.
 4. For terms with no entry, choose a rendering using the style guide and note it for the
    end-of-chunk term list. Never render the same English term two different ways within a book
@@ -60,7 +62,7 @@ Before writing any Marathi:
 - Keep direct quotations as quotations, translated faithfully, with the speaker and designation
   intact.
 - Keep headings, subheadings, lists, epigraphs and block quotes in the same structure.
-- For a Word source, translate in place following `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so styles,
+- For a Word source, translate in place following `../../references/word-layout.md`, so styles,
   headings, tables and footnotes survive and Devanagari is set in Nirmala UI. Never overwrite
   the user's original file.
 
@@ -68,7 +70,7 @@ Before writing any Marathi:
 
 Run the translation-qa skill's checks on the chunk (numbers and dates, names, leftover English
 words, hyphens) using the checklist at
-`${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`,
+`../translation-qa/references/qa-checklist.md`,
 and fix every real issue before handing over. Remove every hyphen and dash outside a
 protected identifier. Where paragraphs were split or merged, number mismatches between
 neighbouring paragraphs are expected; check that each figure still appears once.

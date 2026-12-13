@@ -6,16 +6,6 @@
 
 **Version 1.0.1**, the directory edition (December 2026). See `CHANGELOG.md`.
 
-## Install
-
-**From Anthropic's directory (once listed):** find Shabdavyuh in the directory on Claude's Customize page (web, desktop or Cowork) and add it.
-
-**In Claude Code, from GitHub:**
-
-```
-/plugin install shabdavyuh --marketplace ambikerohan05-bot/Shabdavyuha
-```
-
 ## Skills
 
 | Skill | Use it for |

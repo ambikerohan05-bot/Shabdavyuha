@@ -21,7 +21,7 @@ not mention.
 | 8 | Slips in the English source | Fix obvious slips quietly in the Marathi (typos such as "Dakha", stray fragments such as "Wh", accidental duplicated sentences, broken grammar) and list every fix at the end under "Fixed in the source". Doubtful facts, figures, names or claims are not slips: translate them as written and flag them as queries |
 | 9 | Offensive or loaded wording | Use the neutral form (for example पाकिस्तानी for "Paki") and flag it at the end |
 | 10 | Register | Readable, punchy Marathi of a quality newspaper column (for example Maharashtra Times) |
-| 11 | Output | A Word file with the source layout preserved (method in `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`) |
+| 11 | Output | A Word file with the source layout preserved (method in `word-layout.md`, in this same folder) |
 | 12 | Title | Write a catchy Marathi newspaper-style headline instead of a literal title translation, and give the literal rendering in the covering note so Rohan can choose |
 
 ## Hard exceptions (correctness, not style)

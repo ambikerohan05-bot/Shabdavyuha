@@ -8,24 +8,27 @@ metadata:
 
 # Reports & Official Papers Translation (EN → MR)
 
+File paths below are relative to this skill's folder.
+
 Translate long, structured documents (research and annual reports, policy papers, government
 circulars and resolutions, notifications, tenders) into Marathi while keeping their full
 architecture: numbered sections, tables, figures, annexures, footnotes, cross-references and
 contents page. Conventions are in
-`${CLAUDE_PLUGIN_ROOT}/skills/report-translation/references/official-paper-conventions.md`.
-Apply Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` with its hard exceptions
-(numbered paragraphs, tables and official titles never change shape). Use the legal glossary (`${CLAUDE_PLUGIN_ROOT}/skills/legal-govt-translation/references/legal-glossary.md`)
-for administrative terms and the starter glossary
-(`${CLAUDE_PLUGIN_ROOT}/skills/marathi-glossary/references/starter-glossary.md`) for policy and
-security terms; the project `marathi-glossary.md` overrides both.
+`references/official-paper-conventions.md`.
+Apply Rohan's default brief at `../../references/default-brief.md` with its hard exceptions
+(numbered paragraphs, tables and official titles never change shape). For administrative terms use the legal glossary at
+`../legal-govt-translation/references/legal-glossary.md`. For policy and security terms use
+the starter glossary at `../marathi-glossary/references/starter-glossary.md`. The project
+glossary in the working folder overrides both.
 
 ## 1. Map the document first
 
 Before translating:
 
 1. Read the Word file's text in batches of about 80 paragraphs or cells, following
-   `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md` (for PDFs, get the Word original if one exists; otherwise extract with the pdf-reading skill
-   and rebuild the structure in a .docx with the docx skill).
+   `../../references/word-layout.md`. For a PDF, ask for the Word original first; if there is
+   none, read the PDF with the pdf-reading skill and rebuild its structure in a Word file with
+   the docx skill.
 2. Build a short document map: sections and their numbering, tables, figures, annexures,
    footnote count, list of abbreviations, recurring names and terms.
 3. Draft a term sheet of every recurring term, name, designation and abbreviation with its
@@ -53,14 +56,14 @@ Before translating:
 
 1. Write all batches into a copy of the source at once, and check that no piece of text,
    formatted stretch or mark went missing.
-2. Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+2. Go through the checklist at `../translation-qa/references/qa-checklist.md`
    with the project glossary and read every flagged paragraph; then read a sample of unflagged
    paragraphs from each section for meaning.
 3. Render to PDF and compare the first page, one table page and the last page with the source.
 4. Tell the user that the contents page and cross-reference numbers are Word fields: open the
    file in Word, select all (Ctrl+A) and press F9 to update them, so the contents page shows
    the Marathi headings.
-5. Deliver the Marathi .docx (and PDF if asked) with the default brief's checklist (a catchy
-   headline only for a report meant for publication; official titles of GRs, notifications and
-   tenders stay as they are), the confirmed term sheet (offer to save it to
-   `marathi-glossary.md`), and any spots marked [अस्पष्ट].
+5. Deliver the Marathi Word file, and a PDF if asked, with the default brief's checklist. Write
+   a catchy headline only for a report meant for publication; official titles of GRs,
+   notifications and tenders stay as they are. Add the confirmed term sheet, offer to save it
+   to the project glossary, and list any spots marked as अस्पष्ट.

@@ -1,6 +1,6 @@
 # Technical documentation conventions (Marathi)
 
-Rohan's default brief (`${CLAUDE_PLUGIN_ROOT}/references/default-brief.md`) applies; the project brief and
+Rohan's default brief applies (it is in the plugin's top folder at `references/default-brief.md`); the project brief and
 glossary override these defaults.
 
 ## Register

@@ -8,6 +8,8 @@ metadata:
 
 # Book Promotion
 
+File paths below are relative to this skill's folder.
+
 Write promotional copy for Rohan Ambike's books and Marathi translations. Published work
 includes the Marathi translations of Modi 3.0 (Pradeep Bhandari), India vs China (Kanti Bajpai),
 Tipu Sultan (Vikram Sampath), Young Wired and Not Woke (Rishabh Shah), पैसे वाचवण्याची कला
@@ -36,10 +38,10 @@ Jaish-e-Mohammed translation), use it as the hook; do not invent personal memori
 
 ## Rules
 
-- Apply Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` to Marathi
+- Apply Rohan's default brief at `../../references/default-brief.md` to Marathi
   copy: no hyphens (hashtags and buy links excepted), Devanagari acronyms, lively idioms.
 - Write Marathi copy in natural, engaging Marathi using the style guide at
-  `${CLAUDE_PLUGIN_ROOT}/skills/book-translation/references/style-guide.md`; default to
+  `../book-translation/references/style-guide.md`; default to
   Devanagari numerals.
 - Credit the original author by name in every post about a translation, and tag them where the
   platform allows (ask for handles if unknown).

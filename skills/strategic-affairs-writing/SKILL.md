@@ -8,10 +8,12 @@ metadata:
 
 # Strategic-Affairs Writing
 
+File paths below are relative to this skill's folder.
+
 Draft analytical writing for Rohan Ambike: author of *Toward Armageddon* and *The Shadow War*,
 researcher on counterterrorism, India-Israel relations and West Asia, writing for think tanks,
 journals, newspapers (English and Marathi) and his own books. Formats and conventions are in
-`${CLAUDE_PLUGIN_ROOT}/skills/strategic-affairs-writing/references/formats.md`.
+`references/formats.md`.
 
 ## 1. Pin down the brief
 
@@ -21,8 +23,8 @@ Establish (from the request, or with one short question round if missing):
   column (Marathi), or interview questions.
 - **Outlet** and its word limit and citation style, if known.
 - **Language**: English or Marathi (for Marathi, apply Rohan's default brief at
-  `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` and the book-translation style guide at
-  `${CLAUDE_PLUGIN_ROOT}/skills/book-translation/references/style-guide.md` and the glossary).
+  `../../references/default-brief.md` and the book-translation style guide at
+  `../book-translation/references/style-guide.md` and the glossary).
 - **Argument**: the one claim the piece makes. If the user has not given one, propose two or
   three candidate theses and let them choose before drafting.
 - **Co-author**, if any, and how sections are split.

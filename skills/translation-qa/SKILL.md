@@ -8,10 +8,12 @@ metadata:
 
 # Translation QA (English source vs Marathi target)
 
+File paths below are relative to this skill's folder.
+
 Find every place where the Marathi does not faithfully carry the English: omissions,
 additions, wrong figures, inconsistent names or terms, leftover English and rule violations.
 Report findings; do not rewrite the translation unless asked. Check against Rohan's default
-brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` (plus any project brief): it bans hyphens, wants Devanagari numerals and acronyms,
+brief at `../../references/default-brief.md` (plus any project brief): it bans hyphens, wants Devanagari numerals and acronyms,
 and allows paragraphs to be split or merged.
 
 ## 1. Gather inputs
@@ -21,7 +23,7 @@ and allows paragraphs to be split or merged.
 
 ## 2. Run the mechanical check
 
-Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`:
+Go through the checklist at `references/qa-checklist.md`:
 paragraph counts, numbers per paragraph (१२३ and 123 count as equal), length outliers that hint
 at omissions, Roman-script words left in the Marathi, hyphens and dashes, mixed numerals,
 unbalanced quotes, danda use, glossary misses, and links, code, placeholders and marks.

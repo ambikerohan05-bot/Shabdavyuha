@@ -8,9 +8,11 @@ metadata:
 
 # Marathi Editing & Proofing
 
+File paths below are relative to this skill's folder.
+
 Edit existing Marathi text, usually a translation, so it is correct, fluent and publish-ready,
-without changing what it says. Apply Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` and the house rules in
-`${CLAUDE_PLUGIN_ROOT}/skills/book-translation/references/style-guide.md`, and any
+without changing what it says. Apply Rohan's default brief at `../../references/default-brief.md` and the house rules in
+`../book-translation/references/style-guide.md`, and any
 `translation-brief.md` or `marathi-glossary.md` in the working folder (those win).
 
 ## 1. Pick the edit level
@@ -50,7 +52,7 @@ those unless a project brief or the user says otherwise.
   sentence that already works just to put a personal stamp on it.
 - Keep names, figures, dates, quotes and attributions exactly as they are, unless the source
   shows they are wrong (Against source level); then flag the change.
-- For Word files, work on a copy following `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so bold, italics,
+- For Word files, work on a copy following `../../references/word-layout.md`, so bold, italics,
   styles, tables and footnotes survive, and change only the text that needs editing.
 
 ## 4. Deliver
@@ -71,4 +73,4 @@ every edit; build it with the docx skill when asked.
 Before handing over, confirm: paragraph count unchanged (if required), no banned characters,
 glossary terms consistent, no English words left unintentionally, numerals consistent with the
 brief. For long texts with an English source, also go through the checklist at
-`${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`.
+`../translation-qa/references/qa-checklist.md`.

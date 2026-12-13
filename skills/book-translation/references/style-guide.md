@@ -1,6 +1,6 @@
 # Marathi Translation Style Guide (house rules)
 
-Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` sets the standing
+Rohan's default brief, in the plugin's top folder at `references/default-brief.md`, sets the standing
 rules (Devanagari numerals, no hyphens, Devanagari acronyms, loanwords, lively idioms, newspaper
 register, quiet source fixes, catchy headline) and wins over anything below that conflicts with it.
 Project files (`translation-brief.md`, `marathi-glossary.md`) override both.

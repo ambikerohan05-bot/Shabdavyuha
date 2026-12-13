@@ -8,14 +8,16 @@ metadata:
 
 # Technical Documentation Translation (EN → MR)
 
+File paths below are relative to this skill's folder.
+
 Translate manuals, software help, SOPs, installation guides and release notes into clear
 Marathi that a user can follow step by step without the English beside them. Accuracy of
 actions, values and warnings matters more than elegance. Conventions are in
-`${CLAUDE_PLUGIN_ROOT}/skills/technical-doc-translation/references/tech-conventions.md`.
+`references/tech-conventions.md`.
 
 ## 1. Settle the localisation brief (once per product)
 
-Apply Rohan's default brief at `${CLAUDE_PLUGIN_ROOT}/references/default-brief.md` (Devanagari numerals, no hyphens,
+Apply Rohan's default brief at `../../references/default-brief.md` (Devanagari numerals, no hyphens,
 Devanagari acronyms, loanwords, quiet slip fixes, Word output) together with its hard
 exceptions for technical protected text. Look for `translation-brief.md` and
 `marathi-glossary.md` in the working folder. If there is no brief, ask in one short round only
@@ -39,7 +41,7 @@ font. Keep UI labels exactly as they appear on screen (see brief).
 
 ## 3. Translate
 
-- **Word files**: follow `${CLAUDE_PLUGIN_ROOT}/references/word-layout.md`, so styles, numbered steps, tables,
+- **Word files**: follow `../../references/word-layout.md`, so styles, numbered steps, tables,
   code formatting, callout boxes and links survive. Text in a code font stays character for
   character. Devanagari gets Nirmala UI; code fonts are kept.
 - **Markdown, HTML, XML help files**: translate only human-readable text; leave tags,
@@ -58,7 +60,7 @@ font. Keep UI labels exactly as they appear on screen (see brief).
 
 ## 4. Check and deliver
 
-1. Go through the checklist at `${CLAUDE_PLUGIN_ROOT}/skills/translation-qa/references/qa-checklist.md`
+1. Go through the checklist at `../translation-qa/references/qa-checklist.md`
    with the project glossary (hyphens inside protected text are expected). The links, code,
    placeholders and marks check must come back clean; every number must match.
 2. Turn Word output into a PDF and look at a few pages beside the source.
