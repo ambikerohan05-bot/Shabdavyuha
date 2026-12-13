@@ -1,0 +1,17 @@
+{
+  "name": "ambike-shabdavyuh",
+  "owner": {
+    "name": "Rohan Ambike",
+    "url": "https://github.com/ambikerohan05-bot"
+  },
+  "metadata": {
+    "description": "Shabdavyuh – English-to-Marathi translation, editing and writing desk."
+  },
+  "plugins": [
+    {
+      "name": "shabdavyuh",
+      "source": "./",
+      "description": "English-to-Marathi translation of books, legal documents, manuals and reports with layout preserved, plus Marathi editing, QA, a glossary, strategic-affairs writing and book promotion."
+    }
+  ]
+}
